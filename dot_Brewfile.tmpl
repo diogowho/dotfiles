@@ -1,12 +1,12 @@
 # vim: ft=ruby
 # keep-sorted start prefix_order=tap,brew,cask,mas
-tap "hashicorp/tap"
 tap "nikitabobko/tap"
 brew "age"
 brew "ansible"
 brew "bat"
 brew "btop"
 brew "chezmoi"
+brew "cocoapods"
 brew "container"
 brew "direnv"
 brew "eza"
@@ -15,7 +15,6 @@ brew "fd"
 brew "gh"
 brew "git-delta"
 brew "go"
-brew "hashicorp/tap/terraform"
 brew "helm"
 brew "helmfile"
 brew "just"
@@ -28,7 +27,7 @@ brew "mole"
 brew "mtr"
 brew "neovim"
 brew "node"
-brew "node_exporter"
+brew "opentofu"
 brew "ripgrep"
 brew "shfmt"
 brew "sops"
@@ -45,15 +44,17 @@ cask "font-sf-mono"
 cask "font-sf-pro"
 cask "ghostty"
 cask "homebrew-app"
+cask "mistral-vibe-app"
 # cask "lulu"
 cask "nikitabobko/tap/aerospace"
 cask "orbstack"
-cask "signal"
+cask "rex-app"
+cask "sf-symbols"
 cask "sketch"
 cask "xcodes-app"
+cask "zed"
 mas "Actions", id: 1586435171
 mas "Privacy Badger", id: 6761143693
-mas "WhatsApp", id: 310633997
 mas "WireGuard", id: 1451685025
 mas "uBlock Origin Lite", id: 6745342698
 # keep-sorted end
@@ -68,6 +69,8 @@ mas "Pixelmator Pro", id: 6746662575
 # {{- if eq .chezmoi.hostname "violet" }}
 brew "dotnet"
 cask "helium-browser"
+cask "signal"
 cask "rider"
-cask "vesktop"
+cask "discord"
+mas "WhatsApp", id: 310633997
 # {{- end }}

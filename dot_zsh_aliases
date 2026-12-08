@@ -11,6 +11,7 @@ alias g='git'
 alias la='ls -la'
 alias lg='lazygit'
 alias ls='eza'
+alias ll="ls -l"
 alias lt='ls --tree'
 alias mkdir='mkdir -pv'
 alias mtr='sudo mtr'
