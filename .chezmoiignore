@@ -1,5 +1,0 @@
-**/cache/
-**/.DS_Store
-bootstrap.sh
-treefmt.toml
-macos/
