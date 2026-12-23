@@ -12,7 +12,6 @@ in
 
     shellAliases = {
       # keep-sorted start
-      bundles = "osascript -e 'tell application \"System Events\" to get bundle identifier of every process whose background only is false'";
       cat = "bat";
       cd = "z";
       cp = "cp -iv";
@@ -34,7 +33,7 @@ in
       # keep-sorted end
     };
 
-    initContent = mkOrder 500 "PROMPT='%F{blue}%~ %f%(?.%F{magenta}.%F{red})~> %f'";
+    initContent = mkOrder 500 "PROMPT='%F{magenta}%~ %F{8}~> %f'";
 
     history = {
       ignoreDups = true;
