@@ -35,7 +35,6 @@
       "homebrew-app"
       # "ghostty"
       "music-presence"
-      "orbstack"
       "prismlauncher"
       "rex-app"
       "sf-symbols"

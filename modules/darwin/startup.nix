@@ -9,7 +9,6 @@
     items = [
       "/Applications/1Password.app"
       "/Applications/Rex.app"
-      "/Applications/OrbStack.app"
       "/Applications/UniFi Endpoint.app"
     ];
   };
