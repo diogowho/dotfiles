@@ -13,6 +13,7 @@ let
     concatStringsSep
     optional
     optionalString
+    mapAttrsToList
     ;
   cfg = config.virtualisation.containers;
   enabled = filterAttrs (_: c: c.enable) cfg;
@@ -35,6 +36,18 @@ in
             description = "Pull the image before starting the container.";
           };
 
+          envFile = mkOption {
+            type = types.nullOr types.str;
+            default = null;
+            description = "Path to an env file passed via --env-file.";
+          };
+
+          environment = mkOption {
+            type = types.attrsOf types.str;
+            default = { };
+            description = "Environment variables passed via --env flags.";
+          };
+
           volumes = mkOption {
             type = types.listOf types.str;
             default = [ ];
@@ -44,7 +57,7 @@ in
           port = mkOption {
             type = types.nullOr types.str;
             default = null;
-            description = "Port mapping in local:remote format. Null disables port publishing.";
+            description = "Port mapping in local:remote format.";
           };
 
           cpus = mkOption {
@@ -81,6 +94,8 @@ in
           ${concatStringsSep " \\\n  " (
             map (v: "--volume ${v}") c.volumes
             ++ optional (c.port != null) "--publish ${c.port}"
+            ++ optional (c.envFile != null) "--env-file ${c.envFile}"
+            ++ mapAttrsToList (k: v: "--env ${k}=${v}") c.environment
             ++ [
               "--cpus ${toString c.cpus}"
               "--memory ${c.memory}"
