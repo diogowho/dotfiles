@@ -15,6 +15,7 @@
     ./security
     ./startup.nix
     ./user.nix
+    ./virtualisation
     # keep-sorted end
   ];
 
