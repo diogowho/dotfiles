@@ -12,6 +12,7 @@ let
     splitString
     concatStringsSep
     optional
+    optionalString
     ;
   cfg = config.virtualisation.containers;
   enabled = filterAttrs (_: c: c.enable) cfg;
@@ -26,6 +27,12 @@ in
           image = mkOption {
             type = types.str;
             description = "Container image to run.";
+          };
+
+          pull = mkOption {
+            type = types.bool;
+            default = false;
+            description = "Pull the image before starting the container.";
           };
 
           volumes = mkOption {
@@ -68,6 +75,7 @@ in
     launchd.user.agents = mapAttrs (name: c: {
       script = ''
         ${concatMapStringsSep "\n" (v: "mkdir -p ${head (splitString ":" v)}") c.volumes}
+        ${optionalString c.pull "${c.containerBin} image pull ${c.image}"}
         ${c.containerBin} rm -f ${name} >/dev/null 2>&1 || true
         exec ${c.containerBin} run --rm --name ${name} \
           ${concatStringsSep " \\\n  " (
