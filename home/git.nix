@@ -16,7 +16,7 @@
 
     signing = {
       format = "ssh";
-      key = "${config.home.homeDirectory}/.ssh/id_mldsa44.pub";
+      key = "${config.home.homeDirectory}/.ssh/id_mldsa44_ed25519.pub";
       signByDefault = true;
     };
 
