@@ -14,6 +14,7 @@
       "Refined GitHub" = 1519867270;
       # "Sink It" = 6449873635;
       "SponsorBlock" = 1573461917;
+      "Vimari" = 1480933944;
       "Vinegar" = 1591303229;
       "WireGuard" = 1451685025;
       "Xcode" = 497799835;
