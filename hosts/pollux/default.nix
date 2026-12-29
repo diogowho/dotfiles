@@ -10,12 +10,26 @@
       display = 10;
     };
   };
+
   networking = {
     wakeOnLan.enable = true;
     knownNetworkServices = [
       "Ethernet"
       "Thunderbolt Bridge"
       "Wi-Fi"
+    ];
+  };
+
+  homebrew = {
+    casks = [
+      # keep-sorted start
+      "lulu"
+      "prismlauncher"
+      "rex-app"
+      "steam"
+      "unifi-identity-endpoint"
+      # "utm"
+      # keep-sorted end
     ];
   };
 }

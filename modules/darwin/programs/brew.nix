@@ -32,16 +32,9 @@
       "font-maple-mono"
       "font-sf-mono"
       "font-sf-pro"
-      "homebrew-app"
-      # "ghostty"
       "music-presence"
-      "prismlauncher"
-      "rex-app"
       "sf-symbols"
       "sketch"
-      "steam"
-      "unifi-identity-endpoint"
-      "utm"
       # keep-sorted end
     ];
   };
