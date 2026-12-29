@@ -1,8 +1,8 @@
 {
   imports = [
     # keep-sorted start
+    ./openssh.nix
     ./pam.nix
-    ./ssh.nix
     # keep-sorted end
   ];
 }

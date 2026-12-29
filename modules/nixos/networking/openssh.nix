@@ -20,26 +20,23 @@
         UsePAM = false;
         UseDns = false;
         X11Forwarding = false;
+        HostbasedAuthentication = "no";
+        IgnoreRhosts = "yes";
+        PermitEmptyPasswords = "no";
 
         KexAlgorithms = [
           "mlkem768x25519-sha256"
-          "sntrup761x25519-sha512"
           "sntrup761x25519-sha512@openssh.com"
-          "ecdh-sha2-nistp384"
         ];
 
         Macs = [
           "hmac-sha2-512-etm@openssh.com"
-          "hmac-sha2-256-etm@openssh.com"
           "umac-128-etm@openssh.com"
         ];
 
         Ciphers = [
           "aes256-gcm@openssh.com"
           "aes128-gcm@openssh.com"
-          "aes256-ctr"
-          "aes192-ctr"
-          "aes128-ctr"
         ];
 
         PerSourceMaxStartups = 1;
@@ -53,11 +50,6 @@
       ports = [ 22 ];
 
       hostKeys = [
-        {
-          bits = 4096;
-          path = "/etc/ssh/ssh_host_rsa_key";
-          type = "rsa";
-        }
         {
           bits = 4096;
           path = "/etc/ssh/ssh_host_ed25519_key";
