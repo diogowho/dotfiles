@@ -14,6 +14,7 @@
       ./cli
       ./git.nix
       ./nix-your-shell.nix
+      ./packages.nix
       ./secrets.nix
       ./ssh.nix
       ./tui
