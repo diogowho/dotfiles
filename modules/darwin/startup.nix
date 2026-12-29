@@ -10,6 +10,7 @@
       "/Applications/1Password.app"
       "/Applications/Rex.app"
       "/Applications/UniFi Endpoint.app"
+      "/Applications/LuLu.app"
     ];
   };
 }
