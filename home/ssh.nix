@@ -2,6 +2,7 @@
 {
   programs.ssh = {
     enable = true;
+    package = null;
     enableDefaultConfig = false;
 
     settings = {
@@ -23,6 +24,8 @@
         hostname = "bgp.tools";
         user = "lg";
       };
+
+      "core1-lon-gb".hostname = "45.15.106.12";
 
       "edge1-fra-de".hostname = "193.148.249.238";
 

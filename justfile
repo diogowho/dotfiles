@@ -28,8 +28,13 @@ deploy host *args="--elevate run0 --no-reexec":
 
 [no-exit-message]
 deploy-all:
+    just deploy core1-lon-gb
     just deploy edge1-fra-de
     just deploy edge1-tor-ca
+
+[no-exit-message]
+install host:
+    nix run github:nix-community/nixos-anywhere -- --flake {{ flake }} --target-host {{ host }}
 
 [group('utils')]
 [no-exit-message]
