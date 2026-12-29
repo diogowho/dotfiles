@@ -62,6 +62,7 @@
     };
     defaultGateway6 = {
       address = "2a0c:9a40:1030::1";
+      source = "2a14:6f44:12::";
       interface = "eth0";
     };
   };
