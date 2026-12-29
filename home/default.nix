@@ -13,6 +13,7 @@
       # keep-sorted start
       ./cli
       ./git.nix
+      ./gui
       ./nix-your-shell.nix
       ./packages.nix
       ./secrets.nix
