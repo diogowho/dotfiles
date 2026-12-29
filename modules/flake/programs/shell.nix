@@ -2,6 +2,7 @@
   mkShellNoCC,
   just,
   gitMinimal,
+  sops,
   treefmt-wrapped,
 }:
 mkShellNoCC {
@@ -10,6 +11,7 @@ mkShellNoCC {
   packages = [
     just
     gitMinimal
+    sops
     treefmt-wrapped
   ]
   ++ treefmt-wrapped.runtimeInputs;

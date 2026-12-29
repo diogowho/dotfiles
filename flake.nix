@@ -30,6 +30,13 @@
       repo = "home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    sops = {
+      type = "github";
+      owner = "Mic92";
+      repo = "sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # keep-sorted end
   };
 

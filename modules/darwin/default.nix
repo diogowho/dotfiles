@@ -12,6 +12,7 @@
     ./nix.nix
     ./preferences
     ./programs
+    ./secrets.nix
     ./security
     ./startup.nix
     ./user.nix
