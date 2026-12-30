@@ -13,5 +13,6 @@ in
   sops = {
     defaultSopsFile = "${self}/secrets/${name}.yaml";
     age.keyFile = "/Users/${name}/age.txt";
+    gnupg.sshKeyPaths = [ ];
   };
 }
