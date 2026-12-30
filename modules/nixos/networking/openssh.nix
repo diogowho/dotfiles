@@ -24,10 +24,7 @@
         IgnoreRhosts = "yes";
         PermitEmptyPasswords = "no";
 
-        KexAlgorithms = [
-          "mlkem768x25519-sha256"
-          "sntrup761x25519-sha512@openssh.com"
-        ];
+        KexAlgorithms = [ "mlkem768x25519-sha256" ];
 
         Macs = [
           "hmac-sha2-512-etm@openssh.com"
