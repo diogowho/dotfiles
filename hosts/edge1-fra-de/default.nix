@@ -9,5 +9,8 @@
     ./networking.nix
   ];
 
-  services.bird.enable = true;
+  services = {
+    bird.enable = true;
+    atlas-probe.enable = true;
+  };
 }

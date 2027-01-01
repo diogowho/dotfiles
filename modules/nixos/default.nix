@@ -13,6 +13,7 @@
     ./packages.nix
     ./programs
     ./security
+    ./services
     ./user.nix
     # keep-sorted end
   ];
