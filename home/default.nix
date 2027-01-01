@@ -10,6 +10,9 @@
     useUserPackages = true;
 
     users.diogo.imports = [
+      {
+        xdg.enable = true;
+      }
       # keep-sorted start
       ./bat.nix
       ./btop.nix
