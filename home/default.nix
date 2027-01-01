@@ -11,14 +11,26 @@
 
     users.diogo.imports = [
       # keep-sorted start
-      ./cli
+      ./bat.nix
+      ./btop.nix
+      ./delta.nix
+      ./direnv.nix
+      ./eza.nix
+      ./fastfetch.nix
+      ./fd.nix
+      ./gh.nix
+      ./ghostty.nix
       ./git.nix
-      ./gui
+      ./lazygit.nix
       ./nix-your-shell.nix
+      ./nvim.nix
       ./packages.nix
+      ./ripgrep.nix
       ./secrets.nix
       ./ssh.nix
-      ./tui
+      ./vim.nix
+      ./zed.nix
+      ./zoxide.nix
       ./zsh.nix
       # keep-sorted end
     ];

@@ -2,7 +2,6 @@
 {
   programs.ssh = {
     enable = true;
-    package = null;
     enableDefaultConfig = false;
 
     settings = {

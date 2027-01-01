@@ -7,6 +7,8 @@
     settings = {
       update.method = "never";
 
+      gui.separateStagedAndUnstagedFiles = false;
+
       git = {
         diffRenderers = lib.lists.singleton {
           command = lib.strings.escapeShellArgs [
