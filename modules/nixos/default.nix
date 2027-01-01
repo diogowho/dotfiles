@@ -4,6 +4,7 @@
   imports = [
     # keep-sorted start
     ../common
+    ./documentation.nix
     ./environment
     ./headless.nix
     ./kernel.nix
