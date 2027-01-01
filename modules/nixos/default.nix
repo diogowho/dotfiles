@@ -9,6 +9,7 @@
     ./kernel.nix
     ./networking
     ./nix.nix
+    ./packages.nix
     ./programs
     ./security
     ./user.nix
