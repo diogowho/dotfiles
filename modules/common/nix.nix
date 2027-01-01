@@ -19,7 +19,7 @@ in
       min-free = 5 * 1024 * 1024 * 1024;
       max-free = 20 * 1024 * 1024 * 1024;
 
-      auto-optimise-store = true;
+      auto-optimise-store = false;
 
       allowed-users = [ sudoers ];
       trusted-users = [ sudoers ];
