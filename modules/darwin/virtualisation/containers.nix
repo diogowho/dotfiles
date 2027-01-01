@@ -15,6 +15,7 @@ let
     optionalString
     mapAttrsToList
     ;
+
   cfg = config.virtualisation.containers;
   enabled = filterAttrs (_: c: c.enable) cfg;
 in
@@ -23,7 +24,7 @@ in
     type = types.attrsOf (
       types.submodule {
         options = {
-          enable = mkEnableOption "Enable this container service.";
+          enable = mkEnableOption "Enable this container.";
 
           image = mkOption {
             type = types.str;
@@ -31,45 +32,48 @@ in
           };
 
           pull = mkOption {
-            type = types.bool;
-            default = false;
-            description = "Pull the image before starting the container.";
+            type = types.enum [
+              "always"
+              "never"
+            ];
+            default = "never";
+            description = "Image pull policy for the container.";
           };
 
           envFile = mkOption {
             type = types.nullOr types.str;
             default = null;
-            description = "Path to an env file passed via --env-file.";
+            description = "Path to an env file.";
           };
 
           environment = mkOption {
             type = types.attrsOf types.str;
             default = { };
-            description = "Environment variables passed via --env flags.";
+            description = "Environment variables to set for this container.";
           };
 
           volumes = mkOption {
             type = types.listOf types.str;
             default = [ ];
-            description = "List of volume mounts in local:remote format.";
+            description = "List of volumes to attach to this container.";
           };
 
-          port = mkOption {
-            type = types.nullOr types.str;
-            default = null;
-            description = "Port mapping in local:remote format.";
+          ports = mkOption {
+            type = types.listOf types.str;
+            default = [ ];
+            description = "Network ports to publish from the container to the outer host.";
           };
 
           cpus = mkOption {
             type = types.int;
             default = 1;
-            description = "CPU count allocated to the container.";
+            description = "Number of CPUs to allocate to this container.";
           };
 
           memory = mkOption {
             type = types.str;
             default = "1G";
-            description = "Memory limit for the container (e.g. 2G).";
+            description = "Amount of memory to allocate to this container.";
           };
 
           containerBin = mkOption {
@@ -81,19 +85,19 @@ in
       }
     );
     default = { };
-    description = "Services running OCI containers via Apple's container CLI, exposed as launchd user agents.";
+    description = "OCI containers running via Apple's container CLI, exposed as launchd user agents.";
   };
 
   config = mkIf (enabled != { }) {
     launchd.user.agents = mapAttrs (name: c: {
       script = ''
         ${concatMapStringsSep "\n" (v: "mkdir -p ${head (splitString ":" v)}") c.volumes}
-        ${optionalString c.pull "${c.containerBin} image pull ${c.image}"}
+        ${optionalString (c.pull == "always") "${c.containerBin} image pull ${c.image}"}
         ${c.containerBin} rm -f ${name} >/dev/null 2>&1 || true
         exec ${c.containerBin} run --rm --name ${name} \
           ${concatStringsSep " \\\n  " (
             map (v: "--volume ${v}") c.volumes
-            ++ optional (c.port != null) "--publish ${c.port}"
+            ++ map (p: "--publish ${p}") c.ports
             ++ optional (c.envFile != null) "--env-file ${c.envFile}"
             ++ mapAttrsToList (k: v: "--env ${k}=${v}") c.environment
             ++ [
