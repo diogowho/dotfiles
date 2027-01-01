@@ -24,6 +24,13 @@
     };
   };
 
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 5120;
+    }
+  ];
+
   disko = {
     devices.disk.main = {
       type = "disk";
@@ -52,6 +59,12 @@
               type = "filesystem";
               format = "ext4";
               mountpoint = "/";
+            };
+          };
+          swap = {
+            size = "5G";
+            content = {
+              type = "swap";
             };
           };
         };
